@@ -1,0 +1,90 @@
+================================================================================
+        FOR YOU - ALREADY INSTALLED (SIMPLEST COMMANDS)
+================================================================================
+
+🎯 YOU HAVE EVERYTHING INSTALLED - JUST RUN THIS:
+================================================================================
+
+Step 1: Open VS Code
+Step 2: File → Open Folder → Select "careermatch" folder
+Step 3: Press Ctrl + ` (open terminal)
+Step 4: Type ONE command:
+
+    start_all.bat
+
+Step 5: Open browser → http://localhost:3000/templates/index.html
+
+✅ DONE! That's it!
+
+================================================================================
+
+📝 ALTERNATIVE - MANUAL START (2 TERMINALS)
+================================================================================
+
+If you want more control:
+
+Terminal 1 (Backend):
+---------------------
+Ctrl + `  (open terminal)
+Type:
+    venv\Scripts\activate
+    python start_server.py
+
+Terminal 2 (Frontend):
+----------------------
+Ctrl + Shift + `  (new terminal)
+Type:
+    venv\Scripts\activate
+    python serve_frontend.py
+
+Then open: http://localhost:3000/templates/index.html
+
+================================================================================
+
+🛑 TO STOP:
+================================================================================
+
+Press: Ctrl + C in each terminal
+Or close the terminal windows
+
+================================================================================
+
+⚡ EVEN FASTER - VS CODE TASK:
+================================================================================
+
+1. Press: Ctrl + Shift + P
+2. Type: "Tasks: Run Task"
+3. Select: "Start Both Servers"
+
+================================================================================
+
+🔄 IF YOU RESTART YOUR COMPUTER:
+================================================================================
+
+Just do the same:
+1. Open VS Code
+2. Open careermatch folder
+3. Open terminal (Ctrl + `)
+4. Type: start_all.bat
+
+That's it! Everything is already installed.
+
+================================================================================
+
+💡 REMEMBER:
+================================================================================
+
+✅ You already have:
+   - Python installed
+   - Virtual environment created (venv folder)
+   - All packages installed
+   - Everything configured
+
+❌ You DON'T need to:
+   - Run setup.bat again
+   - Install Python again
+   - Install packages again
+
+Just run: start_all.bat
+
+================================================================================

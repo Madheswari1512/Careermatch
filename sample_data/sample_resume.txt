@@ -1,0 +1,60 @@
+JOHN DOE
+Email: john.doe@email.com | Phone: (555) 123-4567
+LinkedIn: linkedin.com/in/johndoe | GitHub: github.com/johndoe
+
+PROFESSIONAL SUMMARY
+Experienced Software Engineer with 5 years of experience in full-stack development, specializing in Python, JavaScript, and cloud technologies. Strong background in machine learning and data analysis.
+
+SKILLS
+Programming Languages: Python, JavaScript, Java, C++, SQL
+Web Technologies: React, Node.js, Django, Flask, FastAPI, HTML, CSS
+Databases: PostgreSQL, MongoDB, MySQL, Redis
+Cloud & DevOps: AWS, Docker, Kubernetes, Jenkins, Git
+Data Science & ML: TensorFlow, Scikit-learn, Pandas, NumPy, Machine Learning, Data Analysis
+Tools: Git, JIRA, Postman, VS Code
+
+EXPERIENCE
+
+Senior Software Engineer | Tech Corp Inc. | Jan 2021 - Present
+- Developed and maintained microservices architecture using Python and FastAPI
+- Implemented machine learning models for recommendation systems
+- Led a team of 4 developers in agile environment
+- Improved system performance by 40% through optimization
+
+Software Engineer | StartUp Solutions | Jun 2019 - Dec 2020
+- Built full-stack web applications using React and Node.js
+- Designed and implemented RESTful APIs
+- Worked with PostgreSQL and MongoDB databases
+- Participated in code reviews and mentored junior developers
+
+EDUCATION
+
+Master of Science in Computer Science
+University of Technology | 2017 - 2019
+GPA: 3.8/4.0
+
+Bachelor of Technology in Computer Engineering
+State University | 2013 - 2017
+GPA: 3.6/4.0
+
+PROJECTS
+
+E-Commerce Recommendation System
+- Built a hybrid recommendation engine using collaborative and content-based filtering
+- Achieved 85% accuracy in product recommendations
+- Technologies: Python, Scikit-learn, Flask, PostgreSQL
+
+Real-Time Chat Application
+- Developed a scalable chat application with WebSocket support
+- Implemented user authentication and message encryption
+- Technologies: Node.js, React, Socket.io, MongoDB
+
+CERTIFICATIONS
+- AWS Certified Solutions Architect - Associate
+- Google Cloud Professional Data Engineer
+- MongoDB Certified Developer
+
+ACHIEVEMENTS
+- Winner of National Hackathon 2020
+- Published research paper on ML algorithms
+- Open source contributor with 500+ GitHub stars

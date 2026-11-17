@@ -1,0 +1,331 @@
+CareerMatch - Complete Project Structure
+========================================
+
+careermatch/
+│
+├── app/                                    # Backend application
+│   ├── __init__.py                        # Package initializer
+│   ├── main.py                            # FastAPI application & routes
+│   ├── models.py                          # SQLAlchemy database models
+│   ├── schemas.py                         # Pydantic validation schemas
+│   ├── database.py                        # Database configuration
+│   ├── auth.py                            # JWT authentication
+│   ├── resume_parser.py                   # Resume parsing NLP pipeline
+│   ├── jd_parser.py                       # Job description parser
+│   ├── matching_engine.py                 # Core matching algorithms
+│   ├── hybrid_model.py                    # Hybrid recommendation system
+│   ├── feedback_engine.py                 # Adaptive learning engine
+│   ├── chatbot.py                         # ML-based chatbot
+│   └── report_generator.py                # PDF report generation
+│
+├── static/                                 # Frontend static files
+│   ├── css/
+│   │   └── style.css                      # Custom styles
+│   └── js/
+│       └── app.js                         # Frontend JavaScript
+│
+├── templates/                              # HTML templates
+│   └── index.html                         # Main application page
+│
+├── uploads/                                # Resume upload directory
+│
+├── sample_data/                            # Sample test data
+│   ├── sample_resume.txt                  # Example resume
+│   └── sample_job.txt                     # Example job description
+│
+├── requirements.txt                        # Python dependencies
+├── .env                                   # Environment variables
+├── .env.example                           # Environment template
+│
+├── setup.bat                              # Windows setup script
+├── run.bat                                # Windows run script
+├── start_all.bat                          # Start both servers (Windows)
+├── serve_frontend.py                      # Frontend server
+├── test_api.py                            # API testing script
+│
+├── README.md                              # Main documentation
+├── QUICKSTART.md                          # Quick start guide
+├── PROJECT_DOCUMENTATION.md               # Complete documentation
+└── PROJECT_STRUCTURE.txt                  # This file
+
+========================================
+Key Files Description
+========================================
+
+BACKEND CORE:
+-------------
+main.py                 - FastAPI app with all API endpoints
+models.py              - Database schema (Users, Resumes, Jobs, Matches, Feedback)
+schemas.py             - Request/response validation models
+database.py            - SQLAlchemy configuration
+auth.py                - JWT token generation and validation
+
+NLP & PARSING:
+--------------
+resume_parser.py       - Complete NLP pipeline for resume parsing
+                        * Text extraction (PDF/DOCX)
+                        * Text cleaning
+                        * Section detection
+                        * Skill extraction (exact, fuzzy, n-gram)
+                        * Feature vector creation
+
+jd_parser.py          - Job description parsing
+                        * Skill extraction
+                        * Experience/education detection
+                        * Required vs optional skills
+
+MATCHING & ML:
+--------------
+matching_engine.py     - Core matching algorithm
+                        * Multi-factor scoring
+                        * Cosine similarity
+                        * Score calculation
+                        * Explainable recommendations
+
+hybrid_model.py        - Hybrid recommendation system
+                        * Content-based filtering
+                        * Collaborative filtering (NMF)
+                        * Hybrid score calculation
+
+feedback_engine.py     - Adaptive learning
+                        * Feedback weight calculation
+                        * Score adjustment
+                        * Feature importance analysis
+
+chatbot.py            - ML-based chatbot
+                        * Intent classification (TF-IDF + Logistic Regression)
+                        * Response generation
+
+report_generator.py    - PDF report generation
+                        * Match summary reports
+                        * Candidate profile reports
+
+FRONTEND:
+---------
+index.html            - Single page application
+                        * Landing page
+                        * Login/Register forms
+                        * Candidate dashboard
+                        * Recruiter dashboard
+                        * Chatbot interface
+
+app.js                - Frontend logic
+                        * API communication
+                        * State management
+                        * UI updates
+
+style.css             - Custom styling
+
+UTILITIES:
+----------
+setup.bat             - Automated setup (Windows)
+run.bat               - Start backend server
+start_all.bat         - Start both backend and frontend
+serve_frontend.py     - Simple HTTP server for frontend
+test_api.py           - Comprehensive API testing
+
+DOCUMENTATION:
+--------------
+README.md             - Main project documentation
+QUICKSTART.md         - Quick start guide
+PROJECT_DOCUMENTATION.md - Complete technical documentation
+PROJECT_STRUCTURE.txt - This file
+
+========================================
+Technology Stack
+========================================
+
+Backend Framework:
+- FastAPI (Modern Python web framework)
+- Uvicorn (ASGI server)
+
+Database:
+- SQLAlchemy (ORM)
+- SQLite (Development)
+- PostgreSQL (Production ready)
+
+Authentication:
+- JWT (JSON Web Tokens)
+- Bcrypt (Password hashing)
+
+NLP & ML:
+- NLTK (Natural Language Processing)
+- Scikit-learn (Machine Learning)
+- Pandas & NumPy (Data processing)
+- Levenshtein (Fuzzy matching)
+
+Document Processing:
+- pdfplumber (PDF extraction)
+- docx2txt (DOCX extraction)
+- ReportLab (PDF generation)
+
+Frontend:
+- HTML5
+- CSS3 (Bootstrap 5)
+- Vanilla JavaScript
+- Fetch API
+
+========================================
+Database Schema
+========================================
+
+Tables:
+1. users           - User accounts (candidates & recruiters)
+2. resumes         - Parsed resume data
+3. jobs            - Job postings
+4. matches         - Resume-job matches with scores
+5. feedback        - User feedback for adaptive learning
+6. skill_taxonomy  - Predefined skill list
+
+========================================
+API Endpoints Summary
+========================================
+
+Authentication:
+- POST   /register              - Register new user
+- POST   /token                 - Login
+- GET    /users/me              - Get current user
+
+Resumes:
+- POST   /resumes/upload        - Upload & parse resume
+- GET    /resumes/me            - Get user's resumes
+
+Jobs:
+- POST   /jobs                  - Create job posting
+- GET    /jobs                  - List all jobs
+- GET    /jobs/me               - Get recruiter's jobs
+
+Matching:
+- POST   /matches/generate      - Generate matches
+- GET    /matches               - Get matches
+
+Feedback:
+- POST   /feedback              - Submit feedback
+
+Reports:
+- GET    /reports/match/{id}    - Download PDF report
+
+Analytics:
+- GET    /analytics/feedback    - Feedback statistics
+- GET    /analytics/feature-importance/{job_id}
+
+Suggestions:
+- GET    /suggestions/improve   - Get improvement tips
+
+Chatbot:
+- POST   /chatbot               - Chat with assistant
+
+========================================
+Algorithms Implemented
+========================================
+
+1. Resume Parsing:
+   - Text extraction
+   - Text cleaning
+   - Section detection (rule-based)
+   - Skill extraction (exact + fuzzy + n-gram)
+   - Feature vectorization (TF-IDF)
+
+2. Matching:
+   - Cosine similarity (TF-IDF vectors)
+   - Skill overlap calculation
+   - Experience matching (smooth penalty)
+   - Education level matching
+   - Weighted final score
+
+3. Ranking:
+   - SQL-based sorting
+   - Score-based ranking
+   - Pagination
+
+4. Adaptive Learning:
+   - Feedback weight calculation
+   - Incremental score adjustment
+   - No full model retraining
+
+5. Hybrid Recommendation:
+   - Content-based filtering
+   - Collaborative filtering (NMF)
+   - Hybrid score combination
+
+6. Chatbot:
+   - Intent classification (TF-IDF + Logistic Regression)
+   - Rule-based responses
+
+========================================
+Setup Instructions
+========================================
+
+Quick Setup (Windows):
+1. Run: setup.bat
+2. Run: start_all.bat
+3. Open: http://localhost:3000/templates/index.html
+
+Manual Setup:
+1. python -m venv venv
+2. venv\Scripts\activate (Windows) or source venv/bin/activate (Linux/Mac)
+3. pip install -r requirements.txt
+4. python -m uvicorn app.main:app --reload
+5. python serve_frontend.py (in another terminal)
+
+Testing:
+1. python test_api.py
+2. Open http://localhost:8000/docs for Swagger UI
+
+========================================
+Features Checklist
+========================================
+
+✅ Resume parsing (PDF/DOCX)
+✅ Job description analysis
+✅ Multi-factor matching algorithm
+✅ Cosine similarity (TF-IDF)
+✅ Skill extraction (exact + fuzzy + n-gram)
+✅ Experience & education matching
+✅ Explainable recommendations
+✅ Ranking algorithm
+✅ Adaptive learning (feedback-based)
+✅ Hybrid recommendation (content + collaborative)
+✅ PDF report generation
+✅ ML-based chatbot
+✅ Improvement suggestions
+✅ JWT authentication
+✅ RESTful API
+✅ Web interface
+✅ Database persistence
+✅ No external AI APIs
+✅ Classical ML only
+
+========================================
+Academic Suitability
+========================================
+
+This project is suitable for:
+- Final year project
+- Master's thesis
+- Research paper implementation
+- Portfolio project
+- Learning full-stack + ML
+
+Demonstrates:
+- Full-stack development
+- Machine Learning implementation
+- NLP techniques
+- Algorithm design
+- Database design
+- API development
+- System architecture
+- Software engineering best practices
+
+========================================
+Contact & Support
+========================================
+
+For issues:
+1. Check README.md
+2. Check QUICKSTART.md
+3. Check PROJECT_DOCUMENTATION.md
+4. Review API docs at /docs endpoint
+5. Run test_api.py for validation
+
+========================================

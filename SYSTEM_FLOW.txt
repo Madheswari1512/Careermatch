@@ -1,0 +1,299 @@
+CareerMatch - System Flow Diagrams
+===================================
+
+1. RESUME UPLOAD & PARSING FLOW
+================================
+
+User                Frontend            Backend API         Resume Parser       Database
+ |                     |                     |                     |                |
+ |--Upload Resume----->|                     |                     |                |
+ |                     |--POST /resumes----->|                     |                |
+ |                     |    /upload          |                     |                |
+ |                     |                     |--Parse Resume------>|                |
+ |                     |                     |                     |                |
+ |                     |                     |                [Extract Text]        |
+ |                     |                     |                     |                |
+ |                     |                     |                [Clean Text]          |
+ |                     |                     |                     |                |
+ |                     |                     |                [Detect Sections]     |
+ |                     |                     |                     |                |
+ |                     |                     |                [Extract Skills]      |
+ |                     |                     |                (Exact + Fuzzy)       |
+ |                     |                     |                     |                |
+ |                     |                     |                [Extract Experience]  |
+ |                     |                     |                     |                |
+ |                     |                     |                [Extract Education]   |
+ |                     |                     |                     |                |
+ |                     |                     |                [Create Vectors]      |
+ |                     |                     |                (TF-IDF + Binary)     |
+ |                     |                     |                     |                |
+ |                     |                     |<--Parsed Data-------|                |
+ |                     |                     |                                      |
+ |                     |                     |--Store Resume----------------------->|
+ |                     |                     |                                      |
+ |                     |<--Resume Data-------|                                      |
+ |<--Success-----------|                     |                                      |
+
+
+2. JOB POSTING FLOW
+===================
+
+Recruiter           Frontend            Backend API         JD Parser           Database
+ |                     |                     |                     |                |
+ |--Post Job---------->|                     |                     |                |
+ |                     |--POST /jobs-------->|                     |                |
+ |                     |                     |--Parse JD---------->|                |
+ |                     |                     |                     |                |
+ |                     |                     |                [Clean Text]          |
+ |                     |                     |                     |                |
+ |                     |                     |                [Extract Skills]      |
+ |                     |                     |                (Required/Optional)   |
+ |                     |                     |                     |                |
+ |                     |                     |                [Extract Experience]  |
+ |                     |                     |                (Regex patterns)      |
+ |                     |                     |                     |                |
+ |                     |                     |                [Extract Education]   |
+ |                     |                     |                     |                |
+ |                     |                     |                [Create Vectors]      |
+ |                     |                     |                     |                |
+ |                     |                     |<--Parsed Data-------|                |
+ |                     |                     |                                      |
+ |                     |                     |--Store Job-------------------------->|
+ |                     |                     |                                      |
+ |                     |<--Job Data----------|                                      |
+ |<--Success-----------|                     |                                      |
+
+
+3. MATCHING FLOW
+================
+
+User                Frontend            Backend API         Matching Engine     Database
+ |                     |                     |                     |                |
+ |--Generate Matches-->|                     |                     |                |
+ |                     |--POST /matches----->|                     |                |
+ |                     |    /generate        |                     |                |
+ |                     |                     |--Get Resumes------------------------>|
+ |                     |                     |<--Resume Data-----------------------|
+ |                     |                     |                                      |
+ |                     |                     |--Get Jobs--------------------------->|
+ |                     |                     |<--Job Data--------------------------|
+ |                     |                     |                                      |
+ |                     |                     |--For Each Pair----->|                |
+ |                     |                     |                     |                |
+ |                     |                     |                [Calculate Skill Score]
+ |                     |                     |                (Cosine Similarity)   |
+ |                     |                     |                     |                |
+ |                     |                     |                [Calculate Exp Score] |
+ |                     |                     |                (Smooth Penalty)      |
+ |                     |                     |                     |                |
+ |                     |                     |                [Calculate Edu Score] |
+ |                     |                     |                     |                |
+ |                     |                     |                [Calculate Cert Score]|
+ |                     |                     |                     |                |
+ |                     |                     |                [Weighted Final Score]|
+ |                     |                     |                (0.5+0.2+0.15+0.15)   |
+ |                     |                     |                     |                |
+ |                     |                     |                [Generate Explanation]|
+ |                     |                     |                (Matched/Missing)     |
+ |                     |                     |                     |                |
+ |                     |                     |<--Match Result------|                |
+ |                     |                     |                                      |
+ |                     |                     |--Store Match------------------------>|
+ |                     |                     |                                      |
+ |                     |<--Success-----------|                                      |
+ |<--Matches Created---|                     |                                      |
+
+
+4. FEEDBACK & ADAPTIVE LEARNING FLOW
+====================================
+
+User                Frontend            Backend API         Feedback Engine     Database
+ |                     |                     |                     |                |
+ |--Submit Feedback--->|                     |                     |                |
+ |(Shortlist/Reject)   |                     |                     |                |
+ |                     |--POST /feedback---->|                     |                |
+ |                     |                     |                                      |
+ |                     |                     |--Get Match-------------------------->|
+ |                     |                     |<--Match Data------------------------|
+ |                     |                     |                                      |
+ |                     |                     |--Calculate Weight-->|                |
+ |                     |                     |                     |                |
+ |                     |                     |                [Determine Action]    |
+ |                     |                     |                (hired/rejected/etc)  |
+ |                     |                     |                     |                |
+ |                     |                     |                [Apply Learning Rate] |
+ |                     |                     |                (α for recruiter)     |
+ |                     |                     |                (β for candidate)     |
+ |                     |                     |                     |                |
+ |                     |                     |                [Calculate Adjustment]|
+ |                     |                     |                weight = rate × action|
+ |                     |                     |                     |                |
+ |                     |                     |<--Weight------------|                |
+ |                     |                     |                                      |
+ |                     |                     |--Update Score----------------------->|
+ |                     |                     |  adjusted = original + weight        |
+ |                     |                     |                                      |
+ |                     |                     |--Store Feedback--------------------->|
+ |                     |                     |                                      |
+ |                     |<--New Score---------|                                      |
+ |<--Updated-----------|                     |                                      |
+
+
+5. HYBRID RECOMMENDATION FLOW
+==============================
+
+User                Frontend            Backend API         Hybrid Model        Database
+ |                     |                     |                     |                |
+ |--View Matches------>|                     |                     |                |
+ |                     |--GET /matches------>|                     |                |
+ |                     |                     |                                      |
+ |                     |                     |--Get Matches------------------------>|
+ |                     |                     |<--Match Data------------------------|
+ |                     |                     |                                      |
+ |                     |                     |--Get Feedback----------------------->|
+ |                     |                     |<--Feedback Data---------------------|
+ |                     |                     |                                      |
+ |                     |                     |--Calculate Hybrid-->|                |
+ |                     |                     |                     |                |
+ |                     |                     |                [Build Interaction]   |
+ |                     |                     |                [Matrix]              |
+ |                     |                     |                     |                |
+ |                     |                     |                [Train NMF Model]     |
+ |                     |                     |                (Matrix Factorization)|
+ |                     |                     |                     |                |
+ |                     |                     |                [Get Content Score]   |
+ |                     |                     |                (TF-IDF similarity)   |
+ |                     |                     |                     |                |
+ |                     |                     |                [Get CF Score]        |
+ |                     |                     |                (User×Item factors)   |
+ |                     |                     |                     |                |
+ |                     |                     |                [Combine Scores]      |
+ |                     |                     |                (α×content + β×CF)    |
+ |                     |                     |                     |                |
+ |                     |                     |<--Hybrid Scores-----|                |
+ |                     |                     |                                      |
+ |                     |                     |--Rank by Score                       |
+ |                     |                     |                                      |
+ |                     |<--Ranked Matches----|                                      |
+ |<--Display-----------|                     |                                      |
+
+
+6. CHATBOT INTERACTION FLOW
+============================
+
+User                Frontend            Backend API         Chatbot             Database
+ |                     |                     |                     |                |
+ |--Send Message------>|                     |                     |                |
+ |"show my matches"    |                     |                     |                |
+ |                     |--POST /chatbot----->|                     |                |
+ |                     |                     |                                      |
+ |                     |                     |--Get User Context------------------>|
+ |                     |                     |<--User Data-------------------------|
+ |                     |                     |                                      |
+ |                     |                     |--Classify Intent--->|                |
+ |                     |                     |                     |                |
+ |                     |                     |                [Vectorize Message]   |
+ |                     |                     |                (TF-IDF)              |
+ |                     |                     |                     |                |
+ |                     |                     |                [Predict Intent]      |
+ |                     |                     |                (Logistic Regression) |
+ |                     |                     |                     |                |
+ |                     |                     |                [Get Confidence]      |
+ |                     |                     |                     |                |
+ |                     |                     |                [Generate Response]   |
+ |                     |                     |                (Rule-based)          |
+ |                     |                     |                     |                |
+ |                     |                     |                [Add Context Data]    |
+ |                     |                     |                (if available)        |
+ |                     |                     |                     |                |
+ |                     |                     |<--Response----------|                |
+ |                     |                     |                                      |
+ |                     |<--Bot Response------|                                      |
+ |<--Display-----------|                     |                                      |
+
+
+7. REPORT GENERATION FLOW
+==========================
+
+User                Frontend            Backend API         Report Generator    Database
+ |                     |                     |                     |                |
+ |--Download Report--->|                     |                     |                |
+ |                     |--GET /reports------>|                     |                |
+ |                     |    /match/{id}      |                     |                |
+ |                     |                     |                                      |
+ |                     |                     |--Get Match Data--------------------->|
+ |                     |                     |<--Match Details---------------------|
+ |                     |                     |                                      |
+ |                     |                     |--Get Resume Data-------------------->|
+ |                     |                     |<--Resume Details--------------------|
+ |                     |                     |                                      |
+ |                     |                     |--Get Job Data----------------------->|
+ |                     |                     |<--Job Details-----------------------|
+ |                     |                     |                                      |
+ |                     |                     |--Generate PDF------>|                |
+ |                     |                     |                     |                |
+ |                     |                     |                [Create Document]     |
+ |                     |                     |                     |                |
+ |                     |                     |                [Add Title]           |
+ |                     |                     |                     |                |
+ |                     |                     |                [Add Summary Table]   |
+ |                     |                     |                     |                |
+ |                     |                     |                [Add Score Breakdown] |
+ |                     |                     |                     |                |
+ |                     |                     |                [Add Skills Analysis] |
+ |                     |                     |                (Matched/Missing)     |
+ |                     |                     |                     |                |
+ |                     |                     |                [Add Recommendations] |
+ |                     |                     |                     |                |
+ |                     |                     |                [Build PDF]           |
+ |                     |                     |                     |                |
+ |                     |                     |<--PDF Bytes---------|                |
+ |                     |                     |                                      |
+ |                     |<--PDF File----------|                                      |
+ |<--Download----------|                     |                                      |
+
+
+8. IMPROVEMENT SUGGESTIONS FLOW
+================================
+
+Candidate           Frontend            Backend API         Matching Engine     Database
+ |                     |                     |                     |                |
+ |--Get Suggestions--->|                     |                     |                |
+ |                     |--GET /suggestions-->|                     |                |
+ |                     |    /improve         |                     |                |
+ |                     |                     |                                      |
+ |                     |                     |--Get Resume------------------------>|
+ |                     |                     |<--Resume Data-----------------------|
+ |                     |                     |                                      |
+ |                     |                     |--Get Top Matches------------------->|
+ |                     |                     |<--Match Data------------------------|
+ |                     |                     |                                      |
+ |                     |                     |--For Each Missing-->|                |
+ |                     |                     |    Skill            |                |
+ |                     |                     |                     |                |
+ |                     |                     |                [Simulate Adding Skill]
+ |                     |                     |                     |                |
+ |                     |                     |                [Recalculate Score]   |
+ |                     |                     |                     |                |
+ |                     |                     |                [Calculate Lift]      |
+ |                     |                     |                (new - current)       |
+ |                     |                     |                     |                |
+ |                     |                     |<--Lift Value--------|                |
+ |                     |                     |                                      |
+ |                     |                     |--Rank by Lift                        |
+ |                     |                     |                                      |
+ |                     |<--Suggestions-------|                                      |
+ |                     |(Top skills + lift)  |                                      |
+ |<--Display-----------|                     |                                      |
+
+
+LEGEND
+======
+---> : Request/Call
+<--- : Response/Return
+[Action] : Processing step
+(Details) : Additional information
+
+===================================
+End of System Flow Diagrams
+===================================

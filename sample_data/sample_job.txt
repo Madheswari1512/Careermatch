@@ -1,0 +1,50 @@
+Senior Python Developer
+
+Company: Innovation Labs
+Location: Remote
+Type: Full-time
+
+Job Description:
+We are seeking an experienced Senior Python Developer to join our growing team. The ideal candidate will have strong expertise in Python development, web frameworks, and cloud technologies.
+
+Required Skills:
+- Python (5+ years)
+- FastAPI or Django
+- PostgreSQL or MySQL
+- Docker and Kubernetes
+- AWS or Azure
+- Git version control
+- RESTful API design
+- Agile/Scrum methodology
+
+Preferred Skills:
+- Machine Learning experience
+- React or Vue.js
+- Redis
+- CI/CD pipelines
+- Microservices architecture
+
+Required Experience:
+- 5+ years of professional software development experience
+- 3+ years of Python development
+- Experience leading technical projects
+- Strong problem-solving skills
+
+Required Education:
+- Bachelor's degree in Computer Science or related field
+- Master's degree preferred
+
+Responsibilities:
+- Design and develop scalable backend services
+- Write clean, maintainable code
+- Collaborate with cross-functional teams
+- Mentor junior developers
+- Participate in code reviews
+- Contribute to technical documentation
+
+What We Offer:
+- Competitive salary
+- Remote work flexibility
+- Health insurance
+- Professional development opportunities
+- Collaborative team environment

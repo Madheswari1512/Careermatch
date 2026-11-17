@@ -1,0 +1,223 @@
+================================================================================
+                    VS CODE QUICK START GUIDE
+================================================================================
+
+🚀 FASTEST WAY TO RUN IN VS CODE (3 STEPS)
+================================================================================
+
+Step 1: Open Folder
+-------------------
+1. Open VS Code
+2. File → Open Folder
+3. Select "careermatch" folder
+4. Click "Select Folder"
+
+Step 2: Open Terminal
+---------------------
+Press: Ctrl + `  (backtick key, below Esc)
+
+Step 3: Run
+-----------
+Type in terminal:
+    start_all.bat
+
+Press Enter
+
+✅ DONE! Two windows will open with servers running.
+
+================================================================================
+
+🌐 OPEN IN BROWSER
+================================================================================
+
+Go to: http://localhost:3000/templates/index.html
+
+================================================================================
+
+🎯 USING VS CODE TASKS (EASIER METHOD)
+================================================================================
+
+Method 1: Command Palette
+--------------------------
+1. Press: Ctrl + Shift + P
+2. Type: "Tasks: Run Task"
+3. Select: "Start Both Servers"
+
+Method 2: Terminal Menu
+------------------------
+1. Click: Terminal → Run Task
+2. Select: "Start Both Servers"
+
+Method 3: Keyboard Shortcut
+----------------------------
+1. Press: Ctrl + Shift + B (if configured)
+
+================================================================================
+
+🐛 DEBUG MODE (FOR DEVELOPMENT)
+================================================================================
+
+1. Press: Ctrl + Shift + D (Open Debug panel)
+2. Select: "Python: FastAPI Backend"
+3. Press: F5 (Start debugging)
+
+Set breakpoints by clicking left of line numbers (red dot appears)
+
+================================================================================
+
+🛑 HOW TO STOP SERVERS
+================================================================================
+
+In Terminal:
+- Press: Ctrl + C
+- Or click trash icon in terminal
+
+If using start_all.bat:
+- Close the two command windows that opened
+
+================================================================================
+
+⚡ KEYBOARD SHORTCUTS
+================================================================================
+
+Ctrl + `              Open/Close Terminal
+Ctrl + Shift + `      New Terminal
+Ctrl + Shift + P      Command Palette
+Ctrl + P              Quick Open File
+Ctrl + Shift + F      Search in Files
+Ctrl + Shift + D      Debug View
+F5                    Start Debugging
+Ctrl + C              Stop Server
+Ctrl + K Ctrl + O     Open Folder
+
+================================================================================
+
+📁 IMPORTANT FILES
+================================================================================
+
+start_server.py       → Backend server
+serve_frontend.py     → Frontend server
+start_all.bat         → Start both servers
+setup.bat             → First-time setup
+test_api.py           → Run tests
+requirements.txt      → Dependencies
+
+================================================================================
+
+🔧 TROUBLESHOOTING
+================================================================================
+
+Problem: "Python not found"
+Solution: 
+  1. Press Ctrl + Shift + P
+  2. Type "Python: Select Interpreter"
+  3. Choose Python 3.8+
+
+Problem: "venv not found"
+Solution: Run setup.bat first
+
+Problem: Port already in use
+Solution: 
+  1. Close other Python processes
+  2. Or change port in start_server.py
+
+Problem: Module not found
+Solution:
+  1. Open terminal (Ctrl + `)
+  2. Type: venv\Scripts\activate
+  3. Type: pip install -r requirements.txt
+
+================================================================================
+
+📊 CHECK IF WORKING
+================================================================================
+
+Backend API Docs:
+http://localhost:8000/docs
+
+Frontend App:
+http://localhost:3000/templates/index.html
+
+Database File:
+Check if "careermatch.db" exists in folder
+
+================================================================================
+
+🎓 FIRST TIME SETUP
+================================================================================
+
+If this is your first time:
+
+1. Open VS Code
+2. Open careermatch folder
+3. Open Terminal (Ctrl + `)
+4. Run: setup.bat
+5. Wait 2-3 minutes
+6. Run: start_all.bat
+7. Open browser to: http://localhost:3000/templates/index.html
+
+================================================================================
+
+💡 PRO TIPS
+================================================================================
+
+Tip 1: Split Terminal
+- Click split icon in terminal
+- Run backend in left, frontend in right
+
+Tip 2: Auto-Save
+- File → Auto Save (enable)
+- Changes save automatically
+
+Tip 3: Zen Mode
+- Press: Ctrl + K Z
+- Distraction-free coding
+
+Tip 4: Multiple Cursors
+- Alt + Click to add cursors
+- Edit multiple lines at once
+
+Tip 5: Quick File Switch
+- Ctrl + P, type filename
+- Instant file opening
+
+================================================================================
+
+📚 DOCUMENTATION FILES
+================================================================================
+
+HOW_TO_RUN_IN_VSCODE.md    → Detailed VS Code guide
+README.md                   → Main documentation
+QUICKSTART.md               → 5-minute guide
+START_HERE.md               → Getting started
+PROJECT_DOCUMENTATION.md    → Technical details
+
+================================================================================
+
+✅ VERIFICATION CHECKLIST
+================================================================================
+
+□ VS Code installed
+□ Python 3.8+ installed
+□ careermatch folder opened in VS Code
+□ Terminal opened (Ctrl + `)
+□ setup.bat completed (first time only)
+□ start_all.bat running
+□ Browser opened to localhost:3000/templates/index.html
+□ Can register and login
+□ Can upload resume
+□ Can post jobs
+□ Can generate matches
+
+================================================================================
+
+🎉 YOU'RE READY TO GO!
+================================================================================
+
+Quick Command: start_all.bat
+Browser URL: http://localhost:3000/templates/index.html
+API Docs: http://localhost:8000/docs
+
+Happy Coding! 🚀
+
+================================================================================
