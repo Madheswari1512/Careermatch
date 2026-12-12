@@ -440,3 +440,9 @@ Kalaignarkarunanidhi Institute of Technology (KIT), Coimbatore, Tamil Nadu
 Feel free to explore the repository, try the application, and share your feedback.
 
 **CareerMatch — Turning resumes into meaningful job matches.**
+## 🎥 CareerMatch Project Demonstration
+
+Watch the complete project demonstration:
+
+[▶️ Watch CareerMatch Demo] 
+https://github.com/Madheswari1512/Careermatch/releases/tag/v1.0.0
